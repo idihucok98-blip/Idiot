@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Zran store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+    --hitam-utama: #111118;
+    --kartu: #181822;
+    --biru-tombol: #234370;
+    --biru-terang: #4A90E2;
+    --harga: #73B8FF;
+    --teks-putih: #FFFFFF;
+    --teks-abu: #8F9BB3;
+    --batas: #252532;
+    --lengkung: 22px;
+    --cahaya-biru: 0 0 25px rgba(74,144,226,0.15);
+}
+
+body {
+    background: var(--hitam-utama);
+    color: var(--teks-putih);
+    padding-bottom: 100px;
+}
+
+.header-atas {
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    background: rgba(17,17,24,0.92);
+    backdrop-filter: blur(12px);
+    z-index: 99;
+}
+
+.sapaan {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+.ikon-kanan {
+    display: flex;
+    gap: 26px;
+    font-size: 22px;
+    align-items: center;
+}
+
+.judul-bagian {
+    padding: 24px 24px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.judul-bagian h2 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.judul-bagian span {
+    color: var(--teks-abu);
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.wadah-produk {
+    padding: 0 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.kartu-produk {
+    background: var(--kartu);
+    border-radius: var(--lengkung);
+    padding: 26px;
+    border: 1px solid var(--batas);
+    box-shadow: var(--cahaya-biru);
+    transition: all 0.3s ease;
+}
+
+.kartu-produk:hover {
+    transform: translateY(-3px);
+    border-color: var(--biru-terang);
+    box-shadow: 0 0 35px rgba(74,144,226,0.25);
+}
+
+.label-baru {
+    display: inline-block;
+    background: #15803D;
+    color: white;
+    padding: 7px 15px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.nama-produk {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+.harga {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--harga);
+    margin-bottom: 20px;
+}
+
+.daftar-fitur {
+    list-style: none;
+    margin-bottom: 26px;
+}
+
+.daftar-fitur li {
+    padding: 9px 0;
+    color: var(--teks-abu);
+    font-size: 15px;
+    display: flex; align-items: center; gap: 10px;
+}
+
+.daftar-fitur li::before {
+    content: '✓';
+    color: #22C55E;
+    font-weight: bold; font-size: 17px;
+}
+
+.tombol-beli {
+    display: block; text-align: center; padding: 15px;
+    background: linear-gradient(135deg, var(--biru-terang), var(--biru-tombol));
+    color: white; text-decoration: none; border-radius: 14px;
+    font-size: 17px; font-weight: 600; transition: all 0.3s ease;
+}
+
+.tombol-beli:hover {
+    background: linear-gradient(135deg, #3B7BCD, #1D3A61);
+    transform: scale(1.02);
+}
+
+.bagian-keunggulan {
+    padding: 34px 24px 10px;
+}
+
+.bagian-keunggulan h2 {
+    font-size: 22px; font-weight: 700; margin-bottom: 22px;
+}
+
+.grid-keunggulan {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+}
+
+.kartu-keunggulan {
+    background: var(--kartu); border-radius: 16px; padding: 20px 16px;
+    text-align: center; border: 1px solid var(--batas);
+    box-shadow: 0 0 15px rgba(74,144,226,0.08);
+}
+
+.kartu-keunggulan h3 {
+    font-size: 16px; font-weight: 600; margin: 10px 0 6px;
+}
+
+.kartu-keunggulan p {
+    font-size: 13px; color: var(--teks-abu); line-height: 1.5;
+}
+
+.halaman-info {
+    display: none;
+    padding: 30px 24px;
+    text-align: center;
+}
+
+.halaman-info h3 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #FFD700;
+}
+
+.halaman-info p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--teks-abu);
+}
+.halaman-info .username {
+    color: var(--biru-terang);
+    font-weight: 700;
+    font-size: 18px;
+    margin: 10px 0;
+}
+
+.nav-bawah {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: var(--kartu); display: flex; justify-content: space-evenly;
+    padding: 14px 0 20px; border-top: 1px solid var(--batas);
+    border-radius: var(--lengkung) var(--lengkung) 0 0; z-index: 99;
+}
+
+.ikon-nav {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    text-decoration: none; color: var(--teks-abu); font-size: 24px; transition: 0.2s;
+}
+
+.ikon-nav.aktif { color: var(--teks-putih); }
+.teks-nav { font-size: 14px; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<div class="header-atas">
+    <div class="ikon-kanan">☰</div>
+    <div class="sapaan">PRODUK ZRAN</div>
+    <div class="ikon-kanan">
+        <span>🎵</span>
+        <span>🎧</span>
+        <span>👤</span>
+    </div>
+</div>
+
+<div id="halaman-utama">
+<div class="judul-bagian">
+    <h2>🔥 PRODUK ZRAN</h2>
+    <span>Lihat Semua</span>
+</div>
+
+<div class="wadah-produk">
+    <div class="kartu-produk">
+      <span class="label-baru">APK</span>
+       <h3 class="nama-produk">HARGA APPK
+        <div class="harga">APK ROG 1K</div>
+        <ul class="daftar-fitur">
+        <div class="harga">APK PREM 1K</div>
+        <ul class="daftar-fitur">
+          <div class="harga">GGMP PREM 2K</div>
+        <ul class="daftar-fitur">
+          <div class="harga">APK BIOSKOP 1K</div>
+        <ul class="daftar-fitur">
+          <div class="harga">WA IP 2K</div>
+        <ul class="daftar-fitur">
+          <div class="harga">BISA REQ AJA KALO GAADA APK YANG KALIAN MAU DI LIST</div>
+        <ul class="daftar-fitur">
+            <li>Akses fitur penuh 24 jam</li>
+            <li>Coba semua fitur terlebih dahulu</li>
+            <li>Layanan sama seperti member biasa</li>
+            <li>Bisa buy kapan saja</li>
+        </ul>
+        <a href="https://t.me/Zranxcrash?text=bang%20mau%20beli%20apk" target="_blank" class="tombol-beli">Beli Sekarang</a>
+    </div>
+
+    <div class="kartu-produk">
+        <span class="label-baru">FILE FF</span>
+        <h3 class="nama-produk">harga file</h3>
+        <div class="harga">CONFIG 2K</div>
+        <div class="harga">FILE 70-85% 5K</div>
+        <ul class="daftar-fitur">
+          <div class="harga">FILE 85-90% 8K</div>
+        <ul class="daftar-fitur">
+          <div class="harga">FILE 100% 10K</div>
+        <ul class="daftar-fitur">
+          <div class="harga">REQ AJA KE PM KALO GAADA</div>
+        <ul class="daftar-fitur">
+            <li>Akses gacor penuh selamanya</li>
+            <li>gacor seumur hidup</li>
+            <li>Tanpa biaya tambahan</li>
+            <li>bisa di jual kembali</li>
+        </ul>
+        <a href="https://t.me/Zranxcrash?text=bang%20mau%20beli%20fileff" target="_blank" class="tombol-beli">Beli Sekarang</a>
+    </div>
+
+    <div class="kartu-produk">
+        <span class="label-baru">JASA</span>
+        <h3 class="nama-produk">harga jasa</h3>
+        <div class="harga">JASA BUG 3K/NO</div>
+        <ul class="daftar-fitur">
+          <div class="harga">JPM 10MEM 3K</div>
+        <ul class="daftar-fitur">
+          <div class="harga">JASA BIKIN WEB 3K</div>
+        <ul class="daftar-fitur">
+          <div class="harga">KALO GADA DI LIST REQ AJA</div>
+        <ul class="daftar-fitur">
+            <li>Harga khusus mitra selamanya</li>
+            <li>Bisa menjual ulang produk</li>
+            <li>Materi promosi disediakan</li>
+            <li>Grup khusus komunitas</li>
+        </ul>
+        <a href="https://t.me/Zranxcrash?text=bang%20mau%20buy%20jasa" target="_blank" class="tombol-beli">Beli Sekarang</a>
+    </div>
+
+    <div class="kartu-produk">
+        <h3 class="nama-produk">SUNTIK</h3>
+        <div class="harga">SL WA 10MEM 1K</div>
+        <ul class="daftar-fitur">
+          <div class="harga">DM FF 5DM  1K</div>
+        <ul class="daftar-fitur">
+          <div class="harga">REQ AJA KALO GAADAk</div>
+        <ul class="daftar-fitur">
+            <li>Coba fitur up</li>
+            <li>Harga khusus selama masa aktif</li>
+            <li>Akses semua fitur dasar</li>
+            <li>Bisa diperpanjang kapan saja</li>
+        </ul>
+        <a href="https://t.me/Zranxcrash?text=bang%20mau%20suntik" target="_blank" class="tombol-beli">Beli Sekarang</a>
+    </div>
+</div>
+
+<div class="bagian-keunggulan">
+    <h2>⭐ PRODUK BAGUS Ye<h2>
+    <div class="grid-keunggulan">
+        <div class="kartu-keunggulan">
+            <div>⚡</div>
+            <h3>Proses Cepat</h3>
+            <p>Langsung dikonfirmasi</p>
+        </div>
+        <div class="kartu-keunggulan">
+            <div>🛡️</div>
+            <h3>Aman Terpercaya</h3>
+            <p>Transaksi terjamin</p>
+        </div>
+        <div class="kartu-keunggulan">
+          <div>💬</div>
+            <h3>Layanan 24 Jam</h3>
+            <p>Siap bantu kapan saja</p>
+        </div>
+        <div class="kartu-keunggulan">
+            <div>✅</div>
+            <h3>Garansi Aktif</h3>
+            <p>Produk berfungsi baik</p>
+        </div>
+    </div>
+</div>
+</div>
+
+<div id="halaman-info" class="halaman-info">
+    <h3>⚠️ PERINGATAN PENTING</h3>
+    <p>Tele Zran hanya dengan username:</p>
+    <div class="username">@Zranxcrash</div>
+    <p>Selain akun di atas <strong>bukan ZRA </strong>, harap berhati-hati terhadap penipuan!</p>
+</div>
+
+<div class="nav-bawah">
+    <a href="#halaman-utama" class="ikon-nav aktif" onclick="tampilHalaman('utama')">
+        <span>🏠</span>
+        <span class="teks-nav">Home</span>
+    </a>
+    <a href="https://t.me/Zranxcrash" target="_blank" class="ikon-nav">
+        <span>✈️</span>
+        <span class="teks-nav">Telegram</span>
+    </a>
+    <a href="#halaman-info" class="ikon-nav" onclick="tampilHalaman('info')">
+        <span>🔔</span>
+        <span class="teks-nav">informasi</span>
+    </a>
+</div>
+
+<script>
+function tampilHalaman(hal) {
+    event.preventDefault();
+    const utama = document.getElementById('halaman-utama');
+    const info = document.getElementById('halaman-info');
+    const menu = document.querySelectorAll('.ikon-nav');
+    
+    menu.forEach(m => m.classList.remove('aktif'));
+    
+    if(hal === 'utama') {
+        utama.style.display = 'block';
+        info.style.display = 'none';
+        menu[0].classList.add('aktif');
+    } else {
+        utama.style.display = 'none';
+        info.style.display = 'block';
+        menu[2].classList.add('aktif');
+    }
+}
+</script>
+
+</body>
+</html>
